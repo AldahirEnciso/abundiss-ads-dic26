@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Abundiss Services · Galería Creativa Diciembre 2026</title>
+<title>Abundiss Services · Galería y Editor de Precios (Dic 2026)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -17,6 +17,7 @@
     --accent: #00539E;
     --ok: #22C55E;
     --warn: #F59E0B;
+    --bad: #EF4444;
     --txt: #F1F5F9;
     --muted: #94A3B8;
   }
@@ -28,34 +29,89 @@
                 var(--deep);
     color: var(--txt);
     min-height: 100vh;
-    padding-bottom: 110px;
+    padding-bottom: 120px;
   }
   header {
     position: sticky; top: 0; z-index: 40;
     backdrop-filter: blur(18px);
-    background: rgba(6,16,38,0.84);
+    background: rgba(6,16,38,0.88);
     border-bottom: 1px solid var(--line);
   }
   .hd-inner {
-    max-width: 1440px; margin: 0 auto; padding: 18px 24px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: 1440px; margin: 0 auto; padding: 16px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
   }
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .brand img { height: 40px; width: auto; display: block; }
-  .brand-txt h1 { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { height: 38px; width: auto; display: block; }
+  .brand-txt h1 { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; }
   .brand-txt p { font-size: 13px; color: var(--muted); font-weight: 600; }
-  .stats { display: flex; gap: 10px; flex-wrap: wrap; }
-  .stat-pill {
-    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
-    background: rgba(111,177,242,0.12); border: 1px solid var(--line); color: #DBEAFE;
+  .hd-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cloud-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: #86EFAC;
   }
-  .edit-gh-btn {
-    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 900;
-    background: #FFFFFF; color: var(--navy); box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-    transition: transform 0.15s ease, background 0.15s ease;
+  .cloud-badge.dirty {
+    background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.5); color: #FDE68A;
   }
-  .edit-gh-btn:hover { background: var(--sky); transform: translateY(-1px); }
+  .cloud-badge.saving {
+    background: rgba(111,177,242,0.15); border-color: rgba(111,177,242,0.5); color: #BAE6FD;
+  }
+  .cloud-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .btn-pri {
+    cursor: pointer; border: none; border-radius: 999px;
+    background: #22C55E; color: #052E16; padding: 10px 20px;
+    font: 900 13px/1 "Figtree", sans-serif; transition: transform 0.14s ease, filter 0.14s ease;
+  }
+  .btn-pri:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-sec {
+    cursor: pointer; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255,255,255,0.06); color: #E2E8F0; padding: 9px 16px;
+    font: 800 13px/1 "Figtree", sans-serif;
+  }
+  .btn-sec:hover { border-color: var(--sky); color: #fff; }
+
+  /* Panel editable de Tabla de Precios */
+  .prices-shell {
+    max-width: 1440px; margin: 22px auto 0; padding: 0 24px;
+  }
+  .prices-box {
+    background: linear-gradient(165deg, rgba(16,30,64,0.96), rgba(9,18,40,0.98));
+    border: 1px solid rgba(111,177,242,0.35); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.35);
+  }
+  .prices-hd {
+    padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(0,83,158,0.22); border-bottom: 1px solid rgba(111,177,242,0.20);
+    cursor: pointer; user-select: none;
+  }
+  .prices-hd h2 { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .prices-hd p { font-size: 13px; color: #CBD5E1; font-weight: 600; margin-top: 2px; }
+  .prices-body { padding: 18px 22px 22px; display: block; }
+  .prices-body.collapsed { display: none; }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 780px; }
+  th {
+    text-align: left; font-size: 11px; font-weight: 900; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--sky); padding: 10px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: middle; }
+  .srv-name { font-size: 14px; font-weight: 800; color: #FFFFFF; padding-left: 6px; }
+  .in-sm, .sel-sm {
+    width: 100%; padding: 9px 11px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(5,10,24,0.85);
+    color: #FFFFFF; font: 700 13px/1.2 "Figtree", sans-serif;
+  }
+  .in-sm:focus, .sel-sm:focus, .note-in:focus, textarea:focus {
+    outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(111,177,242,0.18);
+  }
+  .rules-grid {
+    margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+  }
+  .field-lbl { display: block; font-size: 11px; font-weight: 800; color: #93C5FD; margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* Controles y Grid de Anuncios */
   .controls {
     max-width: 1440px; margin: 24px auto 0; padding: 0 24px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
@@ -63,10 +119,8 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     cursor: pointer; border: 1px solid var(--line); background: rgba(255,255,255,0.04);
-    color: #CBD5E1; padding: 9px 16px; border-radius: 999px; font: 700 13px/1 "Figtree", sans-serif;
-    transition: all 0.16s ease;
+    color: #CBD5E1; padding: 9px 15px; border-radius: 999px; font: 700 13px/1 "Figtree", sans-serif;
   }
-  .chip:hover { border-color: var(--sky); color: #fff; }
   .chip.active { background: var(--sky); color: var(--navy); border-color: var(--sky); }
   .mode-switch {
     display: inline-flex; background: rgba(255,255,255,0.05); border: 1px solid var(--line);
@@ -77,23 +131,23 @@
     padding: 8px 14px; border-radius: 999px; font: 800 13px/1 "Figtree", sans-serif;
   }
   .mode-btn.active { background: #FFFFFF; color: var(--navy); }
+
   main {
-    max-width: 1440px; margin: 24px auto 0; padding: 0 24px;
+    max-width: 1440px; margin: 22px auto 0; padding: 0 24px;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 24px;
   }
-  main.single-media { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
-  @media (max-width: 680px) {
-    main { grid-template-columns: 1fr; }
-  }
+  main.single-media { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  @media (max-width: 680px) { main { grid-template-columns: 1fr; } }
+
   .card {
     background: linear-gradient(165deg, rgba(16,28,58,0.94), rgba(10,19,40,0.96));
     border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
     display: flex; flex-direction: column;
     box-shadow: 0 24px 60px rgba(0,0,0,0.34);
-    transition: border-color 0.2s ease, transform 0.2s ease;
   }
-  .card.approved { border-color: rgba(34,197,94,0.65); }
-  .card.changes { border-color: rgba(245,158,11,0.65); }
+  .card.approved { border-color: rgba(34,197,94,0.7); }
+  .card.changes { border-color: rgba(245,158,11,0.75); }
+  .card.redo { border-color: rgba(239,68,68,0.75); }
   .card-hd {
     padding: 18px 20px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
     border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -114,9 +168,7 @@
     padding: 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;
   }
   .media-grid.one-col { grid-template-columns: 1fr; }
-  @media (max-width: 560px) {
-    .media-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 560px) { .media-grid { grid-template-columns: 1fr; } }
   .media-box {
     background: #050914; border: 1px solid rgba(255,255,255,0.08);
     border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
@@ -127,60 +179,57 @@
     display: flex; justify-content: space-between; align-items: center;
   }
   .media-lbl a { color: var(--sky); text-decoration: none; }
-  .media-lbl a:hover { text-decoration: underline; }
   .vid-wrap { aspect-ratio: 9 / 16; background: #000; width: 100%; }
   video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
-  .img-wrap { aspect-ratio: 4 / 5; background: #000; width: 100%; cursor: zoom-in; position: relative; }
-  .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s ease; }
-  .img-wrap:hover img { transform: scale(1.02); }
-  .card-body { padding: 0 20px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .desc { font-size: 14px; color: #CBD5E1; line-height: 1.45; }
-  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 700; }
-  .meta-tag { padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); }
+  .img-wrap { aspect-ratio: 4 / 5; background: #000; width: 100%; cursor: zoom-in; }
+  .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-body { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .desc { font-size: 13.5px; color: #CBD5E1; line-height: 1.45; }
+
+  .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .edit-grid { grid-template-columns: 1fr; } }
+  .note-in, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(5,10,24,0.85); color: #fff; font: 600 13px/1.35 "Figtree", sans-serif;
+  }
+  textarea { resize: vertical; min-height: 54px; }
+  .note-in::placeholder, textarea::placeholder { color: #64748B; }
+
   details {
-    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
     border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #CBD5E1;
   }
   summary { cursor: pointer; font-weight: 800; color: #93C5FD; }
-  .guion-list { margin-top: 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-  .review-bar {
-    margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07);
-    display: flex; flex-direction: column; gap: 10px;
-  }
+  .guion-edit { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .sc-row { display: flex; flex-direction: column; gap: 4px; }
+  .sc-lbl { font-size: 11px; font-weight: 800; color: #94A3B8; }
+
   .rev-btns { display: flex; gap: 8px; flex-wrap: wrap; }
   .rbtn {
-    cursor: pointer; flex: 1; min-width: 110px; padding: 10px 12px; border-radius: 12px;
+    cursor: pointer; flex: 1; min-width: 96px; padding: 10px 10px; border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);
-    color: #E2E8F0; font: 800 13px/1 "Figtree", sans-serif; transition: all 0.15s ease;
+    color: #E2E8F0; font: 800 13px/1 "Figtree", sans-serif;
   }
   .rbtn.ok.active { background: rgba(34,197,94,0.22); border-color: var(--ok); color: #86EFAC; }
   .rbtn.warn.active { background: rgba(245,158,11,0.22); border-color: var(--warn); color: #FDE68A; }
-  .note-in {
-    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(5,9,20,0.8); color: #fff; font: 600 13px/1.3 "Figtree", sans-serif;
-  }
-  .note-in::placeholder { color: #64748B; }
+  .rbtn.bad.active { background: rgba(239,68,68,0.22); border-color: var(--bad); color: #FCA5A5; }
+
+  /* Barra flotante inferior */
   .dock {
-    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 50;
-    background: rgba(2,25,79,0.95); border: 1px solid rgba(111,177,242,0.45);
-    backdrop-filter: blur(16px); border-radius: 999px; padding: 10px 12px 10px 22px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-    display: flex; align-items: center; gap: 18px; max-width: 94vw;
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+    background: rgba(2,25,79,0.96); border: 1px solid rgba(111,177,242,0.5);
+    backdrop-filter: blur(16px); border-radius: 999px; padding: 10px 14px 10px 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    display: flex; align-items: center; gap: 14px; max-width: 96vw; flex-wrap: wrap; justify-content: center;
   }
-  .dock-txt { font-size: 14px; font-weight: 800; white-space: nowrap; }
+  .dock-txt { font-size: 13px; font-weight: 800; white-space: nowrap; }
   .dock-txt span { color: #4ADE80; }
-  .copy-btn {
-    cursor: pointer; border: none; border-radius: 999px; background: #FFFFFF; color: var(--navy);
-    padding: 11px 20px; font: 900 13px/1 "Figtree", sans-serif; white-space: nowrap;
-  }
-  .copy-btn:hover { background: var(--sky); }
-  /* Lightbox para imagen ampliada */
   .lightbox {
     position: fixed; inset: 0; z-index: 90; background: rgba(2,8,23,0.92);
     backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 24px;
   }
   .lightbox.open { display: flex; }
-  .lightbox img { max-height: 90vh; max-width: 92vw; border-radius: 18px; box-shadow: 0 32px 90px rgba(0,0,0,0.75); }
+  .lightbox img { max-height: 90vh; max-width: 92vw; border-radius: 18px; }
   .lb-close {
     position: fixed; top: 20px; right: 24px; cursor: pointer; border: none;
     width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.14);
@@ -194,17 +243,62 @@
       <div class="brand">
         <img src="assets/logo-blanco.png" alt="Abundiss Services" onerror="this.style.display='none'" />
         <div class="brand-txt">
-          <h1>Galería Creativa · Diciembre 2026</h1>
-          <p>10 Videos Únicos (9:16) + 10 Imágenes Estáticas (4:5) · Revisión y Aprobación</p>
+          <h1>Galería y Editor Directo · Diciembre 2026</h1>
+          <p>Edita precios, guiones y notas aquí mismo sin iniciar sesión · Se guarda en la nube</p>
         </div>
       </div>
-      <div class="stats">
-        <div class="stat-pill">10 Estilos 100 % Únicos</div>
-        <div class="stat-pill">Voz gratis (borrador)</div>
-        <a class="edit-gh-btn" href="https://github.com/AldahirEnciso/abundiss-ads-dic26/edit/main/PRECIOS-Y-CAMBIOS.md" target="_blank" rel="noopener">✏️ Editar precios y cambios en GitHub</a>
+      <div class="hd-actions">
+        <div class="cloud-badge" id="cloudBadge"><span class="cloud-dot"></span><span id="cloudTxt">Conectando...</span></div>
+        <button class="btn-pri" id="saveTopBtn">💾 Guardar cambios</button>
       </div>
     </div>
   </header>
+
+  <section class="prices-shell">
+    <div class="prices-box">
+      <div class="prices-hd" id="togglePrices">
+        <div>
+          <h2>💰 Tabla Oficial de Servicios y Precios (Edita directo aquí)</h2>
+          <p>Cambia cualquier precio, pon «Sin precio» si no quieres mostrar monto, y dale Guardar cambios. Todo se sincroniza en la nube para que Antigravity lo lea.</p>
+        </div>
+        <button class="btn-sec" type="button" id="togglePricesBtn">Ocultar tabla ▲</button>
+      </div>
+      <div class="prices-body" id="pricesBody">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:22%">Servicio</th>
+                <th style="width:17%">Pago Inicial / Alta</th>
+                <th style="width:18%">Mensualidad</th>
+                <th style="width:13%">¿Mostrar en ads?</th>
+                <th style="width:30%">Notas / Qué destacar</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTbody"></tbody>
+          </table>
+        </div>
+        <div class="rules-grid">
+          <div>
+            <label class="field-lbl">¿Mencionar pago inicial (alta) en ads Web?</label>
+            <input class="in-sm" id="ruleAlta" placeholder="Ej. Sí / No / Solo en el comparador #10" />
+          </div>
+          <div>
+            <label class="field-lbl">Precio anclaje en anuncio #10 (hoy $25,000)</label>
+            <input class="in-sm" id="ruleAnclaje" placeholder="Ej. $25,000 o cambiar a otro monto" />
+          </div>
+          <div>
+            <label class="field-lbl">¿Quién está editando? (opcional)</label>
+            <input class="in-sm" id="ruleEditor" placeholder="Ej. Aldahir / Mario" />
+          </div>
+          <div>
+            <label class="field-lbl">Notas generales para toda la batería</label>
+            <input class="in-sm" id="ruleNotas" placeholder="Ej. Mantener voz gratis hasta aprobar todo..." />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="controls">
     <div class="chips" id="catChips">
@@ -225,8 +319,9 @@
   <main id="grid"></main>
 
   <div class="dock">
-    <div class="dock-txt">Revisión: <span id="cntOk">0</span> aprobados · <strong id="cntWarn" style="color:#FDE68A">0</strong> con ajuste</div>
-    <button class="copy-btn" id="copySummary">Copiar resumen para pautar</button>
+    <div class="dock-txt"><span id="cntOk">0</span> aprobados · <strong id="cntWarn" style="color:#FDE68A">0</strong> ajuste · <strong id="cntRedo" style="color:#FCA5A5">0</strong> rehacer</div>
+    <button class="btn-pri" id="saveDockBtn">💾 Guardar en la nube</button>
+    <button class="btn-sec" id="copySummary">Copiar resumen</button>
   </div>
 
   <div class="lightbox" id="lightbox">
@@ -235,40 +330,213 @@
   </div>
 
 <script>
-  const ADS = [{"num": "01", "slug": "01-web-entrenadores", "nombre": "Sitios Web para Entrenadores", "vertical": "Entrenadores", "categoria": "entrenadores", "estilo": "iPhone 3D + Burbujas DM + Macro Zoom Neón", "paleta": "#090B10 · #C6FF00", "oferta": "Desde $890 MXN/mes + IVA", "campana": "Web Paquete Mensual", "resumen": "Rompe el ciclo de mandar precios uno por uno por DM mostrando un iPhone 3D que revela la web fitness rápida y el filtro automático 24/7.", "video": "videos/01-web-entrenadores.mp4", "imagen": "imagenes/01-web-entrenadores.png", "duracion": "23.1 s", "peso_mb": "6.11 MB", "lufs": "-14.35 LUFS", "guion": ["¿Otra vez mandando precios y rutinas uno por uno en DM?", "Tu marca fitness merece una web rápida donde el alumno ve tus planes y se inscribe en un clic.", "Mientras entrenas en el gimnasio, tu sitio filtra interesados y llena tu agenda todo el día.", "Sitio web completo desde ochocientos noventa pesos al mes más IVA. Escríbenos en abundiss punto com."]}, {"num": "02", "slug": "02-web-doctores", "nombre": "Sitios Web para Doctores", "vertical": "Doctores y Clínicas", "categoria": "doctores", "estilo": "Google Search en vivo + Maps #1 + Blanco Apple", "paleta": "#FFFFFF · #0D9488", "oferta": "Desde $890 MXN/mes + IVA", "campana": "Web Paquete Mensual", "resumen": "Muestra literalmente cómo el paciente busca en Google, los consultorios sin web se desenfocan atrás y destaca tu clínica verificada #1.", "video": "videos/02-web-doctores.mp4", "imagen": "imagenes/02-web-doctores.png", "duracion": "23.2 s", "peso_mb": "3.35 MB", "lufs": "-14.33 LUFS", "guion": ["Antes de agendar, casi todo paciente busca primero a su especialista en Google.", "Si solo encuentra un teléfono suelto, elige al consultorio que sí transmite confianza.", "Creamos tu sitio médico limpio con especialidades, ubicación y agenda filtrada directo a WhatsApp.", "Presencia médica profesional desde ochocientos noventa pesos al mes más IVA. Cotiza en abundiss punto com."]}, {"num": "03", "slug": "03-campanas-marketing", "nombre": "Campañas Meta y Google Ads", "vertical": "Marketing y Pauta", "categoria": "sistemas", "estilo": "Data Storytelling + Dona 49% + Gráfica 3 Capas", "paleta": "#090D18 · #3B82F6", "oferta": "Diagnóstico gratuito", "campana": "Remarketing / Pauta", "resumen": "Gráficas vivas: el 49% de fuga al usar el botón Promocionar vs arquitectura real de Meta Demanda + Google Intención + Remarketing.", "video": "videos/03-campanas-marketing.mp4", "imagen": "imagenes/03-campanas-marketing.png", "duracion": "22.9 s", "peso_mb": "2.92 MB", "lufs": "-14.33 LUFS", "guion": ["Casi la mitad del presupuesto se fuga cuando solo se pica el botón de promocionar.", "Nosotros filtramos ciudad, edad real de decisión y palabras negativas desde el primer día.", "Meta genera demanda, Google captura a quien ya te busca y remarketing cierra indecisos.", "Pauta seria que se mide en citas y ventas reales. Pide tu diagnóstico en abundiss punto com."]}, {"num": "04", "slug": "04-embudo-automatizacion", "nombre": "Embudo de Automatización", "vertical": "Sistemas Automatizados", "categoria": "sistemas", "estilo": "Blueprint Crema + Mapa Nodal 3D con Cámara Continua", "paleta": "#F6F5F0 · #2563EB", "oferta": "Diseño de embudo a medida", "campana": "Sistemas Automatizados", "resumen": "Tacha el seguimiento en Excel y panea a través de un mapa nodal conectado en tiempo real desde el clic del anuncio hasta el recordatorio.", "video": "videos/04-embudo-automatizacion.mp4", "imagen": "imagenes/04-embudo-automatizacion.png", "duracion": "23.6 s", "peso_mb": "4.76 MB", "lufs": "-14.38 LUFS", "guion": ["Un buen prospecto se enfría si el seguimiento depende de notas sueltas o un Excel.", "Conectamos todo en un solo flujo: anuncio, WhatsApp, filtro automático, agenda y recordatorio.", "Cada paso corre en segundos, sin olvidos, igual lunes a las nueve que sábado en la noche.", "Automatiza tu embudo comercial de principio a fin. Diseña el tuyo en abundiss punto com."]}, {"num": "05", "slug": "05-kommo-crm-ia", "nombre": "Kommo CRM + Motor de IA", "vertical": "CRM + Motor de IA", "categoria": "sistemas", "estilo": "Lock Screen 10:42 PM + WhatsApp 4s + Kanban 3D Leadsales", "paleta": "#050C22 · #6FB1F2", "oferta": "Demo personalizada · Partners Oficiales", "campana": "CRM Motor IA", "resumen": "Arranca con 3 mensajes sin contestar a las 10:42 PM, entra el Motor de IA respondiendo en 4 segundos y el Kanban 3D de Kommo CRM.", "video": "videos/05-kommo-crm-ia.mp4", "imagen": "imagenes/05-kommo-crm-ia.png", "duracion": "23.85 s", "peso_mb": "4.64 MB", "lufs": "-14.23 LUFS", "guion": ["Diez cuarenta y dos de la noche. Llegan tres mensajes pidiendo cita y nadie contesta.", "Con nuestro Motor de IA en WhatsApp, tu negocio responde en cuatro segundos, filtra y agenda.", "Y dentro de Kommo CRM cada lead avanza solo por etapas claras para tu equipo de ventas.", "Partners oficiales con más de ciento cincuenta empresas sistematizadas. Agenda tu demo en abundiss punto com."]}, {"num": "06", "slug": "06-web-restaurantes", "nombre": "Sitios Web para Restaurantes", "vertical": "Restaurantes", "categoria": "restaurantes", "estilo": "Ticket -30% Cortado + Carrusel Platillos + Escáner QR", "paleta": "#1B120D · #D94E1F", "oferta": "Desde $890 MXN/mes + IVA · 0% Comisiones", "campana": "Web Paquete Mensual", "resumen": "Ilustra el corte del 30% en comisiones de apps de entrega frente a tu propia web gastronómica con menú vivo, QR instantáneo y pedidos directos.", "video": "videos/06-web-restaurantes.mp4", "imagen": "imagenes/06-web-restaurantes.png", "duracion": "27.6 s", "peso_mb": "4.2 MB", "lufs": "-15.45 LUFS", "guion": ["De cada mil pesos en apps de entrega, hasta trescientos se van en comisiones. Y el menú en PDF nadie lo abre.", "Con tu propia web gastronómica muestras platillos al instante, código QR vivo y reservas en dos toques.", "Recibe pedidos directos a WhatsApp con cero comisiones y llena mesas desde Google Maps.", "Web profesional para tu restaurante desde ochocientos noventa pesos al mes más IVA. Escríbenos en abundiss punto com."]}, {"num": "07", "slug": "07-sarem-clinicas", "nombre": "SAREM · Sistema para Clínicas", "vertical": "Doctores y Clínicas", "categoria": "doctores", "estilo": "Split-Screen Wiper Vertical + Calendario 4 Consultorios", "paleta": "#F0F9FF · #0284C7", "oferta": "Demo SAREM Clínicas", "campana": "Sistemas Automatizados", "resumen": "Una barra divisoria barre el caos de recepción saturada y revela el panel SAREM con agenda multi-consultorio, expediente y 94% de asistencia.", "video": "videos/07-sarem-clinicas.mp4", "imagen": "imagenes/07-sarem-clinicas.png", "duracion": "25.03 s", "peso_mb": "3.51 MB", "lufs": "-15.64 LUFS", "guion": ["Arriba: citas canceladas, carpetas dispersas y recepción saturada. Abajo: una clínica operando con SAREM.", "Centraliza agenda por doctor, expediente digital, caja y confirmaciones automáticas por WhatsApp.", "Menos huecos en consulta y control real de ingresos y ocupación desde un solo panel.", "Tecnología hecha para clínicas y consultorios. Conoce SAREM en abundiss punto com."]}, {"num": "08", "slug": "08-tienda-entrenadores-suplementos", "nombre": "Tienda Pro Fitness y Suplementos", "vertical": "Entrenadores", "categoria": "entrenadores", "estilo": "Abanico 3D Productos + Checkout Tarjeta Metálica + Bento", "paleta": "#EEF2F6 · #15803D", "oferta": "$2,490 MXN/mes + IVA · Hasta 200 productos", "campana": "Web Paquete Mensual", "resumen": "Deja atrás las capturas de transferencia con un abanico 3D de productos, checkout en 3 toques con tarjeta/Mercado Pago y ventas nocturnas.", "video": "videos/08-tienda-entrenadores-suplementos.mp4", "imagen": "imagenes/08-tienda-entrenadores-suplementos.png", "duracion": "24.6 s", "peso_mb": "3.28 MB", "lufs": "-14.34 LUFS", "guion": ["Si vendes suplementos, ropa o programas fitness pidiendo capturas de transferencia, pierdes ventas cada noche.", "Con Tienda Pro tu comunidad elige, paga con tarjeta o Mercado Pago y recibe confirmación en tres toques.", "Hasta doscientos productos, cupones, envíos y cinco correos corporativos listos desde el primer día.", "Tienda Pro completa por dos mil cuatrocientos noventa al mes más IVA. Lánzala en abundiss punto com."]}, {"num": "09", "slug": "09-reservas-ia-restaurantes", "nombre": "Reservas IA para Restaurantes", "vertical": "Restaurantes", "categoria": "restaurantes", "estilo": "Kinetic Editorial Lujo Negro y Dorado (Estilo HG-Ads)", "paleta": "#080808 · #E8C678", "oferta": "Demo Agente IA en WhatsApp", "campana": "CRM Motor IA", "resumen": "Tipografía editorial masiva negro/dorado con barras de capítulo: viernes 8:15 PM, 14 chats sin respuesta y cómo un Agente IA llena tu salón.", "video": "videos/09-reservas-ia-restaurantes.mp4", "imagen": "imagenes/09-reservas-ia-restaurantes.png", "duracion": "23.6 s", "peso_mb": "2.92 MB", "lufs": "-14.39 LUFS", "guion": ["Viernes ocho quince de la noche. Cocina a tope y catorce WhatsApps preguntando por mesa sin contestar.", "No es tu comida. Es que nadie alcanza a responder en plena hora pico.", "Un Agente de IA en WhatsApp responde en cuatro segundos, manda tu menú y confirma cada reserva solo.", "Llena tu salón sin saturar la barra. Agenda tu demo en abundiss punto com."]}, {"num": "10", "slug": "10-web-paquete-mensual-negocios", "nombre": "Paquetes Web Mensuales", "vertical": "Paquetes Web", "categoria": "web", "estilo": "Kinetic Brutalista + Baraja 3 Planes Focus-Pull + Ráfaga Apple", "paleta": "#02194F · #6FB1F2", "oferta": "$890 / $1,490 / $2,490 MXN/mes + IVA", "campana": "Web Paquete Mensual", "resumen": "Barre el mito de pagar $25,000 de golpe y compara en baraja 3D Landing Pro, Web Negocio y Tienda Pro con todo incluido.", "video": "videos/10-web-paquete-mensual-negocios.mp4", "imagen": "imagenes/10-web-paquete-mensual-negocios.png", "duracion": "31.1 s", "peso_mb": "3.94 MB", "lufs": "-14.29 LUFS", "guion": ["¿Pagar veinticinco mil pesos de golpe para tener un sitio web profesional? Ya no hace falta.", "Elige Landing Pro en ochocientos noventa, Web Negocio en mil cuatrocientos noventa o Tienda Pro en dos mil cuatrocientos noventa al mes más IVA.", "Todos incluyen dominio, hosting veloz, copy persuasivo, filtro de WhatsApp y tarjeta digital QR.", "Clínicas, entrenadores, restaurantes y servicios estrenando web en días. Escríbenos en abundiss punto com."]}];
-  const STORE_KEY = "abundiss_dic26_reviews_v1";
-  let state = {};
-  try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { state = {}; }
+  const API_URL = "https://abundiss-ads-dic26-api.abundiss-hub.workers.dev";
+  const WRITE_KEY = "abnd-dic26-edit-9482";
+  const ADS = [{"num": "01", "slug": "01-web-entrenadores", "nombre": "Sitios Web para Entrenadores", "vertical": "Entrenadores", "categoria": "entrenadores", "estilo": "iPhone 3D + Burbujas DM + Macro Zoom Neón", "oferta": "Desde $890 MXN/mes + IVA", "campana": "Web Paquete Mensual", "resumen": "Rompe el ciclo de mandar precios uno por uno por DM mostrando un iPhone 3D que revela la web fitness rápida y el filtro automático 24/7.", "video": "videos/01-web-entrenadores.mp4", "imagen": "imagenes/01-web-entrenadores.png", "duracion": "23.1 s", "peso_mb": "6.11 MB", "lufs": "-14.35 LUFS", "guion": ["¿Otra vez mandando precios y rutinas uno por uno en DM?", "Tu marca fitness merece una web rápida donde el alumno ve tus planes y se inscribe en un clic.", "Mientras entrenas en el gimnasio, tu sitio filtra interesados y llena tu agenda todo el día.", "Sitio web completo desde ochocientos noventa pesos al mes más IVA. Escríbenos en abundiss punto com."]}, {"num": "02", "slug": "02-web-doctores", "nombre": "Sitios Web para Doctores", "vertical": "Doctores y Clínicas", "categoria": "doctores", "estilo": "Google Search en vivo + Maps #1 + Blanco Apple", "oferta": "Desde $890 MXN/mes + IVA", "campana": "Web Paquete Mensual", "resumen": "Muestra cómo el paciente busca en Google, los consultorios sin web se desenfocan atrás y destaca tu clínica verificada #1.", "video": "videos/02-web-doctores.mp4", "imagen": "imagenes/02-web-doctores.png", "duracion": "23.2 s", "peso_mb": "3.35 MB", "lufs": "-14.33 LUFS", "guion": ["Antes de agendar, casi todo paciente busca primero a su especialista en Google.", "Si solo encuentra un teléfono suelto, elige al consultorio que sí transmite confianza.", "Creamos tu sitio médico limpio con especialidades, ubicación y agenda filtrada directo a WhatsApp.", "Presencia médica profesional desde ochocientos noventa pesos al mes más IVA. Cotiza en abundiss punto com."]}, {"num": "03", "slug": "03-campanas-marketing", "nombre": "Campañas Meta y Google Ads", "vertical": "Marketing y Pauta", "categoria": "sistemas", "estilo": "Data Storytelling + Dona 49% + Gráfica 3 Capas", "oferta": "Sin precio (Diagnóstico gratuito)", "campana": "Remarketing / Pauta", "resumen": "Gráficas vivas: el 49% de fuga al usar el botón Promocionar vs arquitectura real de Meta Demanda + Google Intención + Remarketing.", "video": "videos/03-campanas-marketing.mp4", "imagen": "imagenes/03-campanas-marketing.png", "duracion": "22.9 s", "peso_mb": "2.92 MB", "lufs": "-14.33 LUFS", "guion": ["Casi la mitad del presupuesto se fuga cuando solo se pica el botón de promocionar.", "Nosotros filtramos ciudad, edad real de decisión y palabras negativas desde el primer día.", "Meta genera demanda, Google captura a quien ya te busca y remarketing cierra indecisos.", "Pauta seria que se mide en citas y ventas reales. Pide tu diagnóstico en abundiss punto com."]}, {"num": "04", "slug": "04-embudo-automatizacion", "nombre": "Embudo de Automatización", "vertical": "Sistemas Automatizados", "categoria": "sistemas", "estilo": "Blueprint Crema + Mapa Nodal 3D con Cámara Continua", "oferta": "Sin precio (Diseña el tuyo)", "campana": "Sistemas Automatizados", "resumen": "Tacha el seguimiento en Excel y panea a través de un mapa nodal conectado en tiempo real desde el clic del anuncio hasta el recordatorio.", "video": "videos/04-embudo-automatizacion.mp4", "imagen": "imagenes/04-embudo-automatizacion.png", "duracion": "23.6 s", "peso_mb": "4.76 MB", "lufs": "-14.38 LUFS", "guion": ["Un buen prospecto se enfría si el seguimiento depende de notas sueltas o un Excel.", "Conectamos todo en un solo flujo: anuncio, WhatsApp, filtro automático, agenda y recordatorio.", "Cada paso corre en segundos, sin olvidos, igual lunes a las nueve que sábado en la noche.", "Automatiza tu embudo comercial de principio a fin. Diseña el tuyo en abundiss punto com."]}, {"num": "05", "slug": "05-kommo-crm-ia", "nombre": "Kommo CRM + Motor de IA", "vertical": "CRM + Motor de IA", "categoria": "sistemas", "estilo": "Lock Screen 10:42 PM + WhatsApp 4s + Kanban 3D Leadsales", "oferta": "Sin precio (Agenda tu demo)", "campana": "CRM Motor IA", "resumen": "Arranca con 3 mensajes sin contestar a las 10:42 PM, entra el Motor de IA respondiendo en 4 segundos y el Kanban 3D de Kommo CRM.", "video": "videos/05-kommo-crm-ia.mp4", "imagen": "imagenes/05-kommo-crm-ia.png", "duracion": "23.85 s", "peso_mb": "4.64 MB", "lufs": "-14.23 LUFS", "guion": ["Diez cuarenta y dos de la noche. Llegan tres mensajes pidiendo cita y nadie contesta.", "Con nuestro Motor de IA en WhatsApp, tu negocio responde en cuatro segundos, filtra y agenda.", "Y dentro de Kommo CRM cada lead avanza solo por etapas claras para tu equipo de ventas.", "Partners oficiales con más de ciento cincuenta empresas sistematizadas. Agenda tu demo en abundiss punto com."]}, {"num": "06", "slug": "06-web-restaurantes", "nombre": "Sitios Web para Restaurantes", "vertical": "Restaurantes", "categoria": "restaurantes", "estilo": "Ticket -30% Cortado + Carrusel Platillos + Escáner QR", "oferta": "Desde $890 MXN/mes + IVA · 0% Comisiones", "campana": "Web Paquete Mensual", "resumen": "Ilustra el corte del 30% en comisiones de apps de entrega frente a tu propia web gastronómica con menú vivo, QR instantáneo y pedidos directos.", "video": "videos/06-web-restaurantes.mp4", "imagen": "imagenes/06-web-restaurantes.png", "duracion": "27.6 s", "peso_mb": "4.2 MB", "lufs": "-15.45 LUFS", "guion": ["De cada mil pesos en apps de entrega, hasta trescientos se van en comisiones. Y el menú en PDF nadie lo abre.", "Con tu propia web gastronómica muestras platillos al instante, código QR vivo y reservas en dos toques.", "Recibe pedidos directos a WhatsApp con cero comisiones y llena mesas desde Google Maps.", "Web profesional para tu restaurante desde ochocientos noventa pesos al mes más IVA. Escríbenos en abundiss punto com."]}, {"num": "07", "slug": "07-sarem-clinicas", "nombre": "SAREM · Sistema para Clínicas", "vertical": "Doctores y Clínicas", "categoria": "doctores", "estilo": "Split-Screen Wiper Vertical + Calendario 4 Consultorios", "oferta": "Sin precio (Demo SAREM)", "campana": "Sistemas Automatizados", "resumen": "Una barra divisoria barre el caos de recepción saturada y revela el panel SAREM con agenda multi-consultorio, expediente y 94% de asistencia.", "video": "videos/07-sarem-clinicas.mp4", "imagen": "imagenes/07-sarem-clinicas.png", "duracion": "25.03 s", "peso_mb": "3.51 MB", "lufs": "-15.64 LUFS", "guion": ["Arriba: citas canceladas, carpetas dispersas y recepción saturada. Abajo: una clínica operando con SAREM.", "Centraliza agenda por doctor, expediente digital, caja y confirmaciones automáticas por WhatsApp.", "Menos huecos en consulta y control real de ingresos y ocupación desde un solo panel.", "Tecnología hecha para clínicas y consultorios. Conoce SAREM en abundiss punto com."]}, {"num": "08", "slug": "08-tienda-entrenadores-suplementos", "nombre": "Tienda Pro Fitness y Suplementos", "vertical": "Entrenadores", "categoria": "entrenadores", "estilo": "Abanico 3D Productos + Checkout Tarjeta Metálica + Bento", "oferta": "$2,490 MXN/mes + IVA", "campana": "Web Paquete Mensual", "resumen": "Deja atrás las capturas de transferencia con un abanico 3D de productos, checkout en 3 toques con tarjeta/Mercado Pago y ventas nocturnas.", "video": "videos/08-tienda-entrenadores-suplementos.mp4", "imagen": "imagenes/08-tienda-entrenadores-suplementos.png", "duracion": "24.6 s", "peso_mb": "3.28 MB", "lufs": "-14.34 LUFS", "guion": ["Si vendes suplementos, ropa o programas fitness pidiendo capturas de transferencia, pierdes ventas cada noche.", "Con Tienda Pro tu comunidad elige, paga con tarjeta o Mercado Pago y recibe confirmación en tres toques.", "Hasta doscientos productos, cupones, envíos y cinco correos corporativos listos desde el primer día.", "Tienda Pro completa por dos mil cuatrocientos noventa al mes más IVA. Lánzala en abundiss punto com."]}, {"num": "09", "slug": "09-reservas-ia-restaurantes", "nombre": "Reservas IA para Restaurantes", "vertical": "Restaurantes", "categoria": "restaurantes", "estilo": "Kinetic Editorial Lujo Negro y Dorado (Estilo HG-Ads)", "oferta": "Sin precio (Agenda tu demo)", "campana": "CRM Motor IA", "resumen": "Tipografía editorial masiva negro/dorado con barras de capítulo: viernes 8:15 PM, 14 chats sin respuesta y cómo un Agente IA llena tu salón.", "video": "videos/09-reservas-ia-restaurantes.mp4", "imagen": "imagenes/09-reservas-ia-restaurantes.png", "duracion": "23.6 s", "peso_mb": "2.92 MB", "lufs": "-14.39 LUFS", "guion": ["Viernes ocho quince de la noche. Cocina a tope y catorce WhatsApps preguntando por mesa sin contestar.", "No es tu comida. Es que nadie alcanza a responder en plena hora pico.", "Un Agente de IA en WhatsApp responde en cuatro segundos, manda tu menú y confirma cada reserva solo.", "Llena tu salón sin saturar la barra. Agenda tu demo en abundiss punto com."]}, {"num": "10", "slug": "10-web-paquete-mensual-negocios", "nombre": "Paquetes Web Mensuales", "vertical": "Paquetes Web", "categoria": "web", "estilo": "Kinetic Brutalista + Baraja 3 Planes Focus-Pull + Ráfaga Apple", "oferta": "$890 / $1,490 / $2,490 MXN/mes + IVA", "campana": "Web Paquete Mensual", "resumen": "Barre el mito de pagar $25,000 de golpe y compara en baraja 3D Landing Pro, Web Negocio y Tienda Pro con todo incluido.", "video": "videos/10-web-paquete-mensual-negocios.mp4", "imagen": "imagenes/10-web-paquete-mensual-negocios.png", "duracion": "31.1 s", "peso_mb": "3.94 MB", "lufs": "-14.29 LUFS", "guion": ["¿Pagar veinticinco mil pesos de golpe para tener un sitio web profesional? Ya no hace falta.", "Elige Landing Pro en ochocientos noventa, Web Negocio en mil cuatrocientos noventa o Tienda Pro en dos mil cuatrocientos noventa al mes más IVA.", "Todos incluyen dominio, hosting veloz, copy persuasivo, filtro de WhatsApp y tarjeta digital QR.", "Clínicas, entrenadores, restaurantes y servicios estrenando web en días. Escríbenos en abundiss punto com."]}];
+  const DEFAULT_SERVICES = [{"id": "landing_pro", "nombre": "Landing Pro (1 página)", "alta": "$1,490 MXN + IVA", "mensual": "$890 MXN/mes + IVA", "mostrar": "Sí", "notas": "1 landing de alta conversión, dominio, hosting, WhatsApp, QR"}, {"id": "web_negocio", "nombre": "Web Negocio (hasta 5 págs.)", "alta": "$2,490 MXN + IVA", "mensual": "$1,490 MXN/mes + IVA", "mostrar": "Sí", "notas": "Hasta 5 secciones, SEO, Google Maps, 3 correos"}, {"id": "tienda_pro", "nombre": "Tienda Pro (E-commerce)", "alta": "$4,490 MXN + IVA", "mensual": "$2,490 MXN/mes + IVA", "mostrar": "Sí", "notas": "Hasta 200 productos, tarjeta y Mercado Pago, 5 correos"}, {"id": "kommo_ia", "nombre": "Kommo CRM + Motor de IA", "alta": "Cotizar", "mensual": "Según licencias", "mostrar": "No", "notas": "Partners oficiales · +150 empresas"}, {"id": "campanas_ads", "nombre": "Campañas Meta y Google Ads", "alta": "Cotizar", "mensual": "Cotizar", "mostrar": "No", "notas": "Diagnóstico gratuito de campañas"}, {"id": "embudo_auto", "nombre": "Embudo de Automatización", "alta": "Cotizar", "mensual": "Cotizar", "mostrar": "No", "notas": "Flujo anuncio -> WhatsApp -> filtro -> agenda"}, {"id": "sarem", "nombre": "SAREM · Sistema para Clínicas", "alta": "Cotizar", "mensual": "Cotizar", "mostrar": "No", "notas": "Agenda multi-doctor, expediente, caja, WhatsApp"}, {"id": "ia_restaurantes", "nombre": "Agente IA Restaurantes", "alta": "Cotizar", "mensual": "Cotizar", "mostrar": "No", "notas": "Menú + reservas automáticas por WhatsApp"}];
+  const LOCAL_KEY = "abundiss_dic26_cloud_backup_v2";
 
   let currentCat = "all";
   let currentMode = "both";
+  let dirty = false;
+  let autoTimer = null;
+
+  // Estado unificado (precios + reglas + los 10 anuncios)
+  function defaultState() {
+    const adsMap = {};
+    for (const a of ADS) {
+      adsMap[a.slug] = {
+        status: "",
+        precio: a.oferta,
+        nota_video: "",
+        nota_imagen: "",
+        guion: [...a.guion],
+      };
+    }
+    return {
+      editor: "",
+      reglas: {
+        mencionar_alta: "Por definir (Sí / No / Solo en #10)",
+        anclaje_10: "$25,000",
+        notas_generales: "",
+      },
+      servicios: DEFAULT_SERVICES.map(s => ({ ...s })),
+      anuncios: adsMap,
+    };
+  }
+
+  let docState = defaultState();
+
+  function mergeState(saved) {
+    const base = defaultState();
+    if (!saved || typeof saved !== "object") return base;
+    base.editor = saved.editor || "";
+    if (saved.reglas) base.reglas = { ...base.reglas, ...saved.reglas };
+    if (Array.isArray(saved.servicios) && saved.servicios.length) {
+      const byId = Object.fromEntries(saved.servicios.map(s => [s.id, s]));
+      base.servicios = base.servicios.map(s => byId[s.id] ? { ...s, ...byId[s.id] } : s);
+    }
+    if (saved.anuncios && typeof saved.anuncios === "object") {
+      for (const a of ADS) {
+        const sv = saved.anuncios[a.slug];
+        if (sv) {
+          base.anuncios[a.slug] = {
+            ...base.anuncios[a.slug],
+            ...sv,
+            guion: Array.isArray(sv.guion) && sv.guion.length ? sv.guion : [...a.guion],
+          };
+        }
+      }
+    }
+    return base;
+  }
+
+  function setBadge(mode, text) {
+    const b = document.getElementById("cloudBadge");
+    b.className = "cloud-badge" + (mode ? " " + mode : "");
+    document.getElementById("cloudTxt").textContent = text;
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return "";
+    try {
+      const d = new Date(iso);
+      return d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+    } catch { return ""; }
+  }
+
+  function markDirty() {
+    dirty = true;
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(docState)); } catch {}
+    setBadge("dirty", "Cambios sin guardar...");
+    updateCounts();
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => saveCloud(true), 2400);
+  }
+
+  async function saveCloud(isAuto = false) {
+    clearTimeout(autoTimer);
+    setBadge("saving", isAuto ? "Autoguardando..." : "Guardando en la nube...");
+    try {
+      const resp = await fetch(API_URL + "/state", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Edit-Key": WRITE_KEY,
+        },
+        body: JSON.stringify(docState),
+      });
+      const res = await resp.json();
+      if (!resp.ok || !res.ok) throw new Error(res.error || "Error HTTP " + resp.status);
+      dirty = false;
+      const hh = fmtTime(res.updated_at);
+      setBadge("", "Guardado en la nube · " + (hh || "ahora") + " ✓");
+      if (!isAuto) {
+        const btns = [document.getElementById("saveTopBtn"), document.getElementById("saveDockBtn")];
+        btns.forEach(b => {
+          const old = b.textContent;
+          b.textContent = "✓ Guardado";
+          setTimeout(() => b.textContent = old, 1800);
+        });
+      }
+    } catch (err) {
+      setBadge("dirty", "Sin conexión · guardado local");
+      console.error(err);
+    }
+  }
+
+  async function loadCloud() {
+    try {
+      const resp = await fetch(API_URL + "/state", { cache: "no-store" });
+      const res = await resp.json();
+      if (res.ok && res.data) {
+        docState = mergeState(res.data);
+        setBadge("", "Sincronizado · " + (fmtTime(res.updated_at) || "listo") + " ✓");
+      } else {
+        const loc = localStorage.getItem(LOCAL_KEY);
+        if (loc) docState = mergeState(JSON.parse(loc));
+        setBadge("", "Listo para editar (sin login) ✓");
+      }
+    } catch {
+      const loc = localStorage.getItem(LOCAL_KEY);
+      if (loc) docState = mergeState(JSON.parse(loc));
+      setBadge("dirty", "Modo local (sin red)");
+    }
+    renderServices();
+    renderAds();
+  }
+
+  function renderServices() {
+    const tbody = document.getElementById("servicesTbody");
+    tbody.innerHTML = docState.servicios.map((s, idx) => `
+      <tr>
+        <td class="srv-name">${s.nombre}</td>
+        <td><input class="in-sm" data-sidx="${idx}" data-skey="alta" value="${(s.alta || "").replace(/"/g, "&quot;")}" /></td>
+        <td><input class="in-sm" data-sidx="${idx}" data-skey="mensual" value="${(s.mensual || "").replace(/"/g, "&quot;")}" /></td>
+        <td>
+          <select class="sel-sm" data-sidx="${idx}" data-skey="mostrar">
+            <option value="Sí" ${s.mostrar === "Sí" ? "selected" : ""}>Sí mostrar</option>
+            <option value="No" ${s.mostrar === "No" ? "selected" : ""}>No mostrar</option>
+            <option value="Solo en #10" ${s.mostrar === "Solo en #10" ? "selected" : ""}>Solo en #10</option>
+          </select>
+        </td>
+        <td><input class="in-sm" data-sidx="${idx}" data-skey="notas" value="${(s.notas || "").replace(/"/g, "&quot;")}" /></td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll("[data-sidx]").forEach(el => {
+      const handler = () => {
+        const i = Number(el.dataset.sidx);
+        const k = el.dataset.skey;
+        docState.servicios[i][k] = el.value;
+        markDirty();
+      };
+      el.addEventListener("input", handler);
+      el.addEventListener("change", handler);
+    });
+
+    const rAlta = document.getElementById("ruleAlta");
+    const rAnc = document.getElementById("ruleAnclaje");
+    const rEd = document.getElementById("ruleEditor");
+    const rNot = document.getElementById("ruleNotas");
+    rAlta.value = docState.reglas.mencionar_alta || "";
+    rAnc.value = docState.reglas.anclaje_10 || "";
+    rEd.value = docState.editor || "";
+    rNot.value = docState.reglas.notas_generales || "";
+
+    rAlta.oninput = () => { docState.reglas.mencionar_alta = rAlta.value; markDirty(); };
+    rAnc.oninput = () => { docState.reglas.anclaje_10 = rAnc.value; markDirty(); };
+    rEd.oninput = () => { docState.editor = rEd.value; markDirty(); };
+    rNot.oninput = () => { docState.reglas.notas_generales = rNot.value; markDirty(); };
+  }
+
+  function updateCounts() {
+    let ok = 0, warn = 0, redo = 0;
+    for (const a of ADS) {
+      const st = docState.anuncios[a.slug]?.status;
+      if (st === "approved") ok++;
+      if (st === "changes") warn++;
+      if (st === "redo") redo++;
+    }
+    document.getElementById("cntOk").textContent = ok;
+    document.getElementById("cntWarn").textContent = warn;
+    document.getElementById("cntRedo").textContent = redo;
+  }
 
   const grid = document.getElementById("grid");
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
 
-  function saveState() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
-    updateCounts();
+  function escAttr(str) {
+    return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   }
 
-  function updateCounts() {
-    let ok = 0, warn = 0;
-    for (const ad of ADS) {
-      const s = state[ad.slug]?.status;
-      if (s === "approved") ok++;
-      if (s === "changes") warn++;
-    }
-    document.getElementById("cntOk").textContent = ok;
-    document.getElementById("cntWarn").textContent = warn;
-  }
-
-  function render() {
+  function renderAds() {
     const list = currentCat === "all" ? ADS : ADS.filter(a => a.categoria === currentCat);
     grid.className = currentMode === "both" ? "" : "single-media";
     grid.innerHTML = list.map(ad => {
-      const rev = state[ad.slug] || { status: "", note: "" };
-      const cls = rev.status === "approved" ? "approved" : rev.status === "changes" ? "changes" : "";
+      const rev = docState.anuncios[ad.slug];
+      const cls = rev.status === "approved" ? "approved" : rev.status === "changes" ? "changes" : rev.status === "redo" ? "redo" : "";
       const showVid = currentMode !== "image";
       const showImg = currentMode !== "video";
       const mgCls = (showVid && showImg) ? "media-grid" : "media-grid one-col";
@@ -312,30 +580,45 @@
           </div>
           <div class="card-body">
             <p class="desc">${ad.resumen}</p>
-            <div class="meta-row">
-              <span class="meta-tag">Oferta: ${ad.oferta}</span>
-              <span class="meta-tag">Campaña: ${ad.campana}</span>
-              <span class="meta-tag">Audio: ${ad.lufs}</span>
+
+            <div class="rev-btns">
+              <button class="rbtn ok ${rev.status === "approved" ? "active" : ""}" data-act="approved">✓ Aprobar</button>
+              <button class="rbtn warn ${rev.status === "changes" ? "active" : ""}" data-act="changes">✎ Ajustar</button>
+              <button class="rbtn bad ${rev.status === "redo" ? "active" : ""}" data-act="redo">↻ Rehacer</button>
             </div>
-            <details>
-              <summary>Ver guion de voz (4 escenas)</summary>
-              <ol class="guion-list">
-                ${ad.guion.map(l => `<li>${l}</li>`).join("")}
-              </ol>
-            </details>
-            <div class="review-bar">
-              <div class="rev-btns">
-                <button class="rbtn ok ${rev.status === "approved" ? "active" : ""}" data-act="approved">✓ Aprobar</button>
-                <button class="rbtn warn ${rev.status === "changes" ? "active" : ""}" data-act="changes">✎ Pedir ajuste</button>
+
+            <div>
+              <label class="field-lbl">Precio / oferta a mostrar en este anuncio</label>
+              <input class="note-in" data-field="precio" value="${escAttr(rev.precio)}" placeholder="Ej. Desde $1,200/mes + IVA o Sin precio" />
+            </div>
+
+            <div class="edit-grid">
+              <div>
+                <label class="field-lbl">Cambios en el Video</label>
+                <textarea data-field="nota_video" placeholder="Ej. cambiar escena 2, quitar precio, ritmo...">${escAttr(rev.nota_video)}</textarea>
               </div>
-              <input class="note-in" type="text" placeholder="Nota opcional (ej. subir a campaña Web, cambiar precio, ajustar texto...)" value="${(rev.note || "").replace(/"/g, '&quot;')}" />
+              <div>
+                <label class="field-lbl">Cambios en la Imagen</label>
+                <textarea data-field="nota_imagen" placeholder="Ej. cambiar titular, precio, colores...">${escAttr(rev.nota_imagen)}</textarea>
+              </div>
             </div>
+
+            <details>
+              <summary>✏️ Ver y editar guion de voz (4 escenas)</summary>
+              <div class="guion-edit">
+                ${rev.guion.map((txt, gi) => `
+                  <div class="sc-row">
+                    <span class="sc-lbl">Escena ${gi + 1}</span>
+                    <textarea data-gidx="${gi}">${escAttr(txt)}</textarea>
+                  </div>
+                `).join("")}
+              </div>
+            </details>
           </div>
         </article>
       `;
     }).join("");
 
-    // Pausa otros videos cuando uno empieza a sonar
     const vids = grid.querySelectorAll("video");
     vids.forEach(v => v.addEventListener("play", () => {
       vids.forEach(o => { if (o !== v && !o.paused) o.pause(); });
@@ -353,29 +636,45 @@
       card.querySelectorAll(".rbtn").forEach(btn => {
         btn.addEventListener("click", () => {
           const act = btn.dataset.act;
-          const prev = state[slug] || { status: "", note: "" };
-          state[slug] = { ...prev, status: prev.status === act ? "" : act };
-          saveState();
-          render();
+          const prev = docState.anuncios[slug].status;
+          docState.anuncios[slug].status = prev === act ? "" : act;
+          markDirty();
+          renderAds();
         });
       });
-      const inp = card.querySelector(".note-in");
-      inp.addEventListener("input", () => {
-        const prev = state[slug] || { status: "", note: "" };
-        state[slug] = { ...prev, note: inp.value };
-        saveState();
+      card.querySelectorAll("[data-field]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          docState.anuncios[slug][inp.dataset.field] = inp.value;
+          markDirty();
+        });
+      });
+      card.querySelectorAll("[data-gidx]").forEach(ta => {
+        ta.addEventListener("input", () => {
+          docState.anuncios[slug].guion[Number(ta.dataset.gidx)] = ta.value;
+          markDirty();
+        });
       });
     });
 
     updateCounts();
   }
 
+  document.getElementById("togglePrices").addEventListener("click", () => {
+    const body = document.getElementById("pricesBody");
+    const btn = document.getElementById("togglePricesBtn");
+    const closed = body.classList.toggle("collapsed");
+    btn.textContent = closed ? "Mostrar tabla ▼" : "Ocultar tabla ▲";
+  });
+
+  document.getElementById("saveTopBtn").addEventListener("click", () => saveCloud(false));
+  document.getElementById("saveDockBtn").addEventListener("click", () => saveCloud(false));
+
   document.getElementById("catChips").addEventListener("click", e => {
     const btn = e.target.closest(".chip");
     if (!btn) return;
     currentCat = btn.dataset.cat;
     document.querySelectorAll("#catChips .chip").forEach(c => c.classList.toggle("active", c === btn));
-    render();
+    renderAds();
   });
 
   document.getElementById("modeSwitch").addEventListener("click", e => {
@@ -383,7 +682,7 @@
     if (!btn) return;
     currentMode = btn.dataset.mode;
     document.querySelectorAll("#modeSwitch .mode-btn").forEach(b => b.classList.toggle("active", b === btn));
-    render();
+    renderAds();
   });
 
   document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
@@ -391,25 +690,30 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
 
   document.getElementById("copySummary").addEventListener("click", async () => {
-    const lines = ["REVISIÓN ANUNCIOS ABUNDISS · DICIEMBRE 2026", ""];
+    const lines = ["PRECIOS Y CAMBIOS · ABUNDISS DICIEMBRE 2026", ""];
+    lines.push("TABLA DE PRECIOS:");
+    for (const s of docState.servicios) {
+      lines.push(`- ${s.nombre} | Alta: ${s.alta} | Mensual: ${s.mensual} | Mostrar: ${s.mostrar}${s.notas ? " | " + s.notas : ""}`);
+    }
+    lines.push("", "ANUNCIOS:");
     for (const ad of ADS) {
-      const r = state[ad.slug] || {};
-      const st = r.status === "approved" ? "[APROBADO]" : r.status === "changes" ? "[AJUSTE]" : "[PENDIENTE]";
-      lines.push(`${ad.num}. ${ad.nombre} (${ad.slug}) -> ${st}${r.note ? " | Nota: " + r.note : ""}`);
+      const r = docState.anuncios[ad.slug];
+      const st = r.status === "approved" ? "[APROBADO]" : r.status === "changes" ? "[AJUSTE]" : r.status === "redo" ? "[REHACER]" : "[PENDIENTE]";
+      lines.push(`${ad.num}. ${ad.nombre} ${st} | Precio: ${r.precio}${r.nota_video ? " | Video: " + r.nota_video : ""}${r.nota_imagen ? " | Imagen: " + r.nota_imagen : ""}`);
     }
     const text = lines.join("\n");
     try {
       await navigator.clipboard.writeText(text);
       const btn = document.getElementById("copySummary");
       const old = btn.textContent;
-      btn.textContent = "✓ Resumen copiado";
-      setTimeout(() => btn.textContent = old, 2200);
+      btn.textContent = "✓ Copiado";
+      setTimeout(() => btn.textContent = old, 2000);
     } catch {
-      prompt("Copia tu resumen de revisión:", text);
+      prompt("Copia tu resumen:", text);
     }
   });
 
-  render();
+  loadCloud();
 </script>
 </body>
 </html>
